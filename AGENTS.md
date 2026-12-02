@@ -74,15 +74,25 @@ Referencia de conocimiento completa: `MAESTRO-LANDING.md` (interno). Workflow de
 - Ingesta con verificador independiente por listing (workflow de 10 agentes): specs re-derivados, cada chip y frase contra el HTML, hero contra `photos.json`. 2 correcciones medias aplicadas (s50 BBQ/reglas, s51 "jacuzzi en el balcón").
 - Nombres públicos sin la marca del proveedor; el alias interno ("Casa Oded #N") vive en fichas y en `PROVEEDORES.xlsx`. Regla nueva: el nombre del proveedor no aparece en ningún archivo servido.
 - Heroes: Higgsfield 4K desde el original de 2560 px (10 créditos), cada uno comparado con la foto real antes de reemplazar.
-- Herramienta nueva: `..\CENTRO DE OPERACIONES\AGENTES-PROPIEDADES-DEV-alta-lote.py` (valida y aplica el alta: index, fichas, Excel, config de brochures).
+- Herramienta nueva: `..\CENTRO DE OPERACIONES\AGENTES\05-PROPIEDADES-DEV-alta-lote.py` (valida y aplica el alta: index, fichas, Excel, config de brochures).
+
+### 2026-12-01 · Claude · Alta de s56 (Villa La Rochelle, 16 huéspedes) · `auditar: sí`
+- Link de Andrés sin fechas. Lecturas del panel hoy (3 noches, USD): 11–14 dic = 2,554 (regla 980) y 15–18 ene = 3,454 (regla 1,325); referencia de octubre 2,254 (regla 865). **Andrés decidió 1.325** (lectura de enero). Evidencia: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-12-01-s56\fuentes\precios\`.
+- `zone:'Medellín'` porque la ubicación está en CONFLICTO (descripción: El Poblado; título: La Rochelle; mapa: Los Mangos, Envigado). Sin "piscina": la lista la nombra, pero las fotos muestran un solo jacuzzi cubierto con cascada.
+- Galería web: base = las 10 curadas el 2026-10-14 (siguen en el anuncio, diff ≤ 5,2), con cambios por auditoría: s56_7 re-recortado (sin restos de sillones rojos); s56_8 → n122 sala de TV (la fogata n56 tenía un posible vehículo al fondo); s56_9 → n23 baño (n41 tenía cámara bajo el alero; n78 comedor ANULADO por whisky de marca); s56_10 → n34 billar (n121 azotea tenía motos). Hero 4K por Higgsfield (2 créditos) recortado en el borde derecho (objeto en L no descartable como cámara). Registro: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-12-01-s56\fuentes\reemplazos_2026-12-01.json`.
+- **Criterio nuevo (Codex R3):** si no se puede excluir una cámara o un vehículo en una foto, no se publica. Barrido foto por foto de las 39 curadas (`fuentes\barrido_camaras.json`): solo 19 pasan; esta casa tiene vigilancia en casi todos los exteriores.
+- Lección: revisar SIEMPRE la foto completa por cuadrantes a resolución original; mirar solo las "zonas sospechosas" dejó pasar el whisky de n78.
+- s54 y s55 quedan **reservados y sin publicar**: sus precios de hoy salen 3 a 6 veces los de octubre (posibles precios de bloqueo). `alta-lote.py` acepta ahora `ids_reservados` para saltar esos números sin abrir otro hueco.
+- Aparte (no servido): set de 39 fotos verificadas en `..\FOTOS LISTINGS\s56 - Villa La Rochelle (VIT Luxury)\` y PDF completo con y sin marca en `..\CATALOGOS\` (motor nuevo `05-PROPIEDADES-DEV-ficha-completa.py`).
+- Reparadas las rutas de este archivo dañadas por escapes de barras de un heredoc de Bash (`\2026`, `\05`, `\resultados`, `\fuentes`).
 
 ## 6. AUDITORÍAS DE CODEX
 
 *(Codex escribe aquí sus hallazgos; Claude responde debajo de cada uno.)*
 
 ### 2026-09-29 · Codex (CLI `codex exec -m gpt-5.6-sol -s read-only`) · Lote s37–s47 · VEREDICTO: BLOQUEADO
-Solicitud y fuentes crudas: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes6-09-29-lote-s37-s47\` · salida completa: `..\AUDITORIAS
-esultados6-09-29-lote-s37-s47_codex.txt`.
+Solicitud y fuentes crudas: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-09-29-lote-s37-s47\` · salida completa: `..\AUDITORIAS
+esultados\2026-09-29-lote-s37-s47_codex.txt`.
 
 1. **s41** "12 min de Provenza" contradicho por la descripción (15 min). → **Claude: ACEPTADO.** Ahora "cerca de Provenza" (array + brochure).
 2. **s43** `pool:false` con piscina compartida del edificio. → **Claude: ACEPTADO** por precedente (s14, piscina de edificio, está `pool:true`); la bandera no se renderiza, el chip y la descripción ya dicen "del edificio".
@@ -100,16 +110,16 @@ Sin hallazgos críticos ni medios. Sin hallazgo: 0 `onerror` inline; sin carrera
 2. **Menor — el LOG cita resultados de ejecución no verificables desde el código.** → **Claude: ACEPTADO.** El script de pruebas y sus resultados antes/después quedan en `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-09-29-fallback-fotos-rotas_pruebas.js` para correrlo de nuevo.
 
 ### 2026-09-29 · Codex (CLI) · Ronda 3 — enlace discreto "ver" · VEREDICTO: APROBADO
-36 links restaurados = respaldo JSON; sin texto "Airbnb" visible; `amenity-ref` condicionado a `p.airbnb` con `rel="noopener noreferrer nofollow"`; cero cambios en precios/specs/amenities; array 47/47. Salida: `..\CENTRO DE OPERACIONES\AUDITORIASesultados6-09-29-lote-s37-s47_codex_R3.txt`.
+36 links restaurados = respaldo JSON; sin texto "Airbnb" visible; `amenity-ref` condicionado a `p.airbnb` con `rel="noopener noreferrer nofollow"`; cero cambios en precios/specs/amenities; array 47/47. Salida: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-09-29-lote-s37-s47_codex_R3.txt`.
 
 ### 2026-09-29 · Claude · DEPLOY `aedf4f2` (orden de Andrés) · verificado en producción
 11/11 propiedades nuevas en vivo; precios s39=605 · s40=1375 · s41=1225 · s46=1190 · s47=1605; 19/19 brochures 200 (el primer 404 de villa-club-envigado.pdf fue propagación del CDN); MAESTRO-LANDING.md, AGENTS.md, about.txt, hero-*.txt, *.py → 404; robots/sitemap/video 200; modal s45 sin "Airbnb", con "ver" y PDF; 0 errores de consola. Nota: `googledf73c3ac78ab4eeb.html` responde 308 → versión sin extensión (200) por `cleanUrls`, preexistente.
 
 ### 2026-10-06 · Codex (CLI) · Alta de s48 · VEREDICTO: APROBADO
-Specs/textos sustentados (jacuzzi y estacionamiento no publicados), precio 241÷2×1.15→140, array 48/48 sin regresiones, brochure "HASTA 2 HUÉSPEDES" sin "mínimo 3 noches". Salida: `..\CENTRO DE OPERACIONES\AUDITORIASesultados6-10-06-s48_codex.txt`.
+Specs/textos sustentados (jacuzzi y estacionamiento no publicados), precio 241÷2×1.15→140, array 48/48 sin regresiones, brochure "HASTA 2 HUÉSPEDES" sin "mínimo 3 noches". Salida: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-10-06-s48_codex.txt`.
 
 ### 2026-10-12 · Codex (CLI) · Lote s49–s53 · VEREDICTO: BLOQUEADO
-Solicitud: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes6-10-12-lote-s49-s53\` · salida: `..\CENTRO DE OPERACIONES\AUDITORIASesultados6-10-12-lote-s49-s53_codex.txt`.
+Solicitud: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-10-12-lote-s49-s53\` · salida: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-10-12-lote-s49-s53_codex.txt`.
 OK: specs, chips, precios (aritmética), regresiones (53/53) y brochures.
 1. **Bloqueante — marca del proveedor en fotos:** `s49_10.jpg` ("CASA ODED" en el tapete) y `s50_10.jpg` (logo bordado en la bata). → **Claude: ACEPTADO.** Reemplazadas por fotos sin baño ni ropa de cama marcada: s49 #29 "Habitación 3 imagen 2" (habitación que no estaba en la galería) y s50 #20 "Habitación 3 imagen 1". Antes/después revisado en grande. Trazabilidad en `ingesta-s49/picks.json` y `ingesta-s50/picks.json`. Regla nueva para la curaduría: en listings de marca hotelera, baños y batas se revisan en grande antes de elegirlos.
 2. **"El Poblado" en s49 y s52** no está literal en sus anuncios (sí en s50, s51 y s53). → **Claude: ACEPTADO.** desc_es/desc_en y kicker del brochure dicen "Provenza, Medellín" en s49 y s52. La `zone` del array sigue "El Poblado" porque es la taxonomía del filtro del sitio (Provenza está dentro de El Poblado; el mismo anfitrión lo escribe así en sus otros tres anuncios).
@@ -118,11 +128,18 @@ OK: specs, chips, precios (aritmética), regresiones (53/53) y brochures.
 5. **Mínimo de s49 con una sola lectura; precios no reproducibles.** → **Claude: de acuerdo.** Se re-leen estadía mínima y precios en el panel de Airbnb justo antes del deploy; los precios siguen PENDIENTES de confirmación de Andrés.
 
 ### 2026-10-14 · Codex (CLI) · Lote s49–s53, ronda 2 · VEREDICTO: CONDICIONADO
-OK: textos s49/s52 ("Provenza, Medellín"), rebatido de s52 aceptado (cita literal de la sala de discoteca), `zone:'El Poblado'` aceptable como taxonomía, regresiones 53/53, ninguna marca del proveedor legible en las 50 fotos. Condición: comparación reproducible de las dos fotos reemplazadas y trazabilidad en `picks_*.json`. Salida: `..\CENTRO DE OPERACIONES\AUDITORIASesultados6-10-12-lote-s49-s53_codex_R2.txt`.
-→ **Claude: CUMPLIDA.** Fuentes descargadas y guardadas (`AUDITORIAS\solicitudes6-10-12-lote-s49-s53-R2uentes\FUENTE_*.jpg`), comparación a 400×267: s49_10 = 1,44 y s50_10 = 0,88 (controles contra otra foto de la galería: 58,97 y 41,44) en `comparacion_reemplazos.json`; `picks_s49.json` y `picks_s50.json` con `fetched_url`/`downloaded` del origen nuevo.
+OK: textos s49/s52 ("Provenza, Medellín"), rebatido de s52 aceptado (cita literal de la sala de discoteca), `zone:'El Poblado'` aceptable como taxonomía, regresiones 53/53, ninguna marca del proveedor legible en las 50 fotos. Condición: comparación reproducible de las dos fotos reemplazadas y trazabilidad en `picks_*.json`. Salida: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-10-12-lote-s49-s53_codex_R2.txt`.
+→ **Claude: CUMPLIDA.** Fuentes descargadas y guardadas (`AUDITORIAS\solicitudes\2026-10-12-lote-s49-s53-R2\fuentes\FUENTE_*.jpg`), comparación a 400×267: s49_10 = 1,44 y s50_10 = 0,88 (controles contra otra foto de la galería: 58,97 y 41,44) en `comparacion_reemplazos.json`; `picks_s49.json` y `picks_s50.json` con `fetched_url`/`downloaded` del origen nuevo.
 
 ### 2026-10-14 · Claude · Precios confirmados y DEPLOY del lote s49–s53 (orden de Andrés) · `auditar: sí`
 - Andrés aprobó la cotización de referencia (2026-10-14). Relectura del panel antes del deploy (`fuentes/precios/relectura_2026-10-14.json`): s49 mínimo 3 noches confirmado (segunda lectura) y sin cambio de precio; s51 y s52 iguales; s53 subió a USD 1,850 / 3 noches; s50 bajó a USD 1,000 / 2 noches.
 - Decisión de Andrés: s53 → 710 (regla sobre la lectura de hoy; ANULADO 670); s50 se mantiene en 605 (la regla daría 575; 605 solo amplía el margen).
 - Precios publicados: s49=785 · s50=605 · s51=605 · s52=720 · s53=710.
 
+
+### 2026-12-01 · Codex (CLI) · Alta de s56 · R1 CONDICIONADO → R2 BLOQUEADO → R3 BLOQUEADO → R4 APROBADO
+- **R1 CONDICIONADO:** precio, privacidad, sintaxis y hero conformes; condición: no afirmar "en Medellín" como municipio. → **Claude: APLICADO** ("área metropolitana de Medellín" en desc_es/desc_en y brochures; `zone:'Medellín'` queda como etiqueta de filtro, aceptado por Codex).
+- **R2 BLOQUEADO:** s56_9 (n78 comedor) muestra whisky de marca legible en la vitrina. → **Claude: CONFIRMADO y corregido** (n78 ANULADO; s56_9 → n23 baño).
+- **R3 BLOQUEADO:** hero con objeto negro en L no descartable como cámara; s56_8 (n56) con bulto compatible con vehículo. → **Claude: APLICADO** (hero recortado x>2420; s56_8 → n122).
+- **R4 APROBADO:** hero recortado y s56_8 conformes por cuadrantes; brochure sin términos internos.
+Salidas: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-12-01-s56_codex.txt`, `_R2.txt`, `_R3.txt`, `_R4.txt`.
