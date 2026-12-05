@@ -86,6 +86,16 @@ Referencia de conocimiento completa: `MAESTRO-LANDING.md` (interno). Workflow de
 - Aparte (no servido): set de 39 fotos verificadas en `..\FOTOS LISTINGS\s56 - Villa La Rochelle (VIT Luxury)\` y PDF completo con y sin marca en `..\CATALOGOS\` (motor nuevo `05-PROPIEDADES-DEV-ficha-completa.py`).
 - Reparadas las rutas de este archivo dañadas por escapes de barras de un heredoc de Bash (`\2026`, `\05`, `\resultados`, `\fuentes`).
 
+### 2026-12-04 · Claude · Alta de s57 y s58 (2 casas en El Poblado, anfitrión nuevo) · `auditar: sí`
+- Links de Andrés con fechas. s57 (26–28 feb 2027): USD 561 / 2 noches × 1,15 = 322,6 → **325**. s58 (1–3 ene 2027): USD 522 / 2 noches × 1,15 = 300,2 → **300** ⚠️ total con descuento (tachado 611). Evidencia: `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-12-04-s57-s58\fuentes\publicacion\precios\prices_raw.json`.
+- **s58 se publica por decisión de Andrés** («Publicar las dos», chat 2026-12-04) pese a sus alertas: el anuncio declara cámaras en pasillos, «espacios compartidos» y «limitaciones en los servicios»; distribución tipo apartahotel; baños en CONFLICTO (5 en el resumen vs 6 en el detalle). Constancia en la ficha y en `batch_s57_s58.json`.
+- Galerías con barrido estricto foto por foto sobre los originales de 2560 px (`fuentes\sNN\barrido_camaras.json`): s58 descarta las fotos 3 y 72 del anuncio (domos de cámara y un carro); s57 queda sin foto de baño (la 42 es dudosa y la 43 tiene el reflejo de una persona); fotos 7, 19 y 21 de s57 con caja de recorte. Portadas 4K por Higgsfield (diff 2,53 y 2,14 contra el original; control 75,2 y 60,8).
+- Herramienta nueva: `..\CENTRO DE OPERACIONES\AGENTES\05-PROPIEDADES-DEV-ingesta-listing.py` (room_id → `listing.html`, `deferred.json`, `photos_meta.json`, `evidence.json`).
+- Motor de brochures: `cover_cx` opcional en la config para encuadrar la portada en horizontal (s58 = 0,9: el kicker caía sobre toallas blancas). Por defecto 0,5, así que los brochures anteriores no cambian.
+- muscache sin parámetro sirve 1200 px: los originales se bajan con `?im_w=2560`.
+- s54 y s55 siguen reservados: sus imágenes sueltas en `images\properties\` NO van en este commit.
+- Tras Codex R1 (§6): **s58 se publica sin A/C ni WiFi** (decisión de Andrés: «Las dos ya, s58 sin A/C ni WiFi»), sin «sala» y con «TV y zona de trabajo» en singular; chips nuevos «Estufa» y «Microondas» (lista de Airbnb + foto s58_7). Script `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-12-04-s57-s58\fuentes\publicacion\corregir_s58.py`; cotejo index ↔ lote ↔ PDF en `cotejar.py` (misma carpeta): SIN ERRORES.
+
 ## 6. AUDITORÍAS DE CODEX
 
 *(Codex escribe aquí sus hallazgos; Claude responde debajo de cada uno.)*
@@ -143,3 +153,12 @@ OK: textos s49/s52 ("Provenza, Medellín"), rebatido de s52 aceptado (cita liter
 - **R3 BLOQUEADO:** hero con objeto negro en L no descartable como cámara; s56_8 (n56) con bulto compatible con vehículo. → **Claude: APLICADO** (hero recortado x>2420; s56_8 → n122).
 - **R4 APROBADO:** hero recortado y s56_8 conformes por cuadrantes; brochure sin términos internos.
 Salidas: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-12-01-s56_codex.txt`, `_R2.txt`, `_R3.txt`, `_R4.txt`.
+
+### 2026-12-04 · Codex (CLI) · Alta de s57 y s58 · R1 BLOQUEADO → R2 APROBADO
+- **[alta] s58 A/C y WiFi:** el anuncio los lista en «Limitaciones en los servicios» (texto del anfitrión: «Agua caliente · Wifi · Aires acondicionados · Cerraduras en cada puerta con clave»), aunque la lista de servicios los marca incluidos y el título dice «AC». → **Claude: CONFIRMADO como CONFLICTO** (la inferencia de que el anfitrión usó esa casilla para listar lo que la casa tiene NO está verificada). Andrés eligió publicar sin A/C ni WiFi hasta que el anfitrión confirme; aplicado en web, brochure y ficha.
+- **[media] s58 «sala» y plurales:** sin sustento. → **Claude: APLICADO** (fuera «sala/living room»; «TV y zona de trabajo» en singular).
+- **[media] brochure s58 hereda lo anterior:** → **Claude: APLICADO** (regenerado).
+- **[baja] maquetación de los PDF NO VERIFICADA por Codex:** → **Claude:** Claude revisó las 6 páginas renderizadas antes y después del cambio; renders en `..\CENTRO DE OPERACIONES\AUDITORIAS\solicitudes\2026-12-04-s57-s58\fuentes\publicacion\qc_brochures\` para la R2.
+- Conformes: capacidad s57, baños s58 = 6 (campo estructurado), zona El Poblado, aritmética de precios, constancia de la decisión de Andrés, privacidad, 20 fotos sin cámaras/vehículos/personas, portadas sin objetos inventados, sintaxis.
+- **R2 APROBADO:** s58 ya no dice A/C, WiFi, sala ni plurales (web y PDF); «Estufa» y «Microondas» con sustento en la lista y en `s58_7.jpg` (n74); «cocineta con estufa y microondas» no promete cocina completa; ficha con la decisión y el CONFLICTO; las 6 páginas de los brochures legibles y sin fugas; array 56 entradas; s57 sin cambios frente a la R1. NO VERIFICADO: ninguno.
+Salidas: `..\CENTRO DE OPERACIONES\AUDITORIAS\resultados\2026-12-04-s57-s58_codex.txt` y `_R2.txt` (veredicto al final, tras «tokens used»).
